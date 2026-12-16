@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "7a93501c2dbb922319a348058804baf02c0df479657ce01e1e73871fd679332a",
-      "source": {
-        "revision": "acc9edb7ec4cde4480807b3342a9844d8f9dcdf6",
-        "path": "README.md",
-        "sha256": "e16155690a65be0ad21f3e847a0f312c9d62f7359a94af19ebb9a9318cd4ec04",
-        "authors": [
-          "Manfred Scheucher",
-          "Hendrik Schrezenmaier",
-          "Raphael Steiner"
-        ],
-        "locator": "Problem 45, Partial results, stacked triangulations",
-        "prior_credit": "Scheucher, Schrezenmaier and Steiner prove a slightly stronger constant by counting labeled stacked triangulations."
-      },
       "reading": {
         "en": {
           "statement": "For every $\\varepsilon>0$ and all sufficiently large $n$, any point set supporting every stacked triangulation of order $n$ has at least $(1.293-\\varepsilon)n$ points.",
@@ -37,7 +23,45 @@
           "title": "堆叠三角剖分给出的通用点集下界",
           "value": "仅这一类图就迫使点数比顶点数多出线性数量。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Choose the threshold at least four. The first insertion creates a tetrahedron. Starting with its four faces avoids distinguishing the two sides of the initial triangle.",
+        "correspondence": {
+          "conclusion": "For every $\\varepsilon>0$ and all sufficiently large $n$, any point set supporting every stacked triangulation of order $n$ has at least $(1.293-\\varepsilon)n$ points.",
+          "correspondence": "The positive error precedes the threshold, which precedes the order and the point set. All stacked triangulations must be supported on that same set.",
+          "definitions": "Use labels in Fin n. Adjacent pairs are unordered. Closed segments for distinct edges may meet only at images of common labels. The additional vertex test also covers isolated vertices. The face set replaces a chosen triple by three new triples. All old edges survive and each new edge joins the new label to a chosen corner. A permutation transports insertion order to the given labels.",
+          "hypotheses": "Start with a triangle and insert vertices in triangular faces, including the outer face, joining each new vertex to the three corners. Use distinct points of a fixed finite plane set for the vertices. Edges are segments meeting only at common endpoints and containing no extra vertices.",
+          "reviewer": "site-review-vDcs5NLYdWuSrQxZTYoUJGs6gWgWSfJcRqyMWUavrpU",
+          "scope": "The paper gives a constant alpha above 1.293, characterized by alpha to the alpha times the power of alpha minus one with exponent one minus alpha being two. The target uses the rounded lower bound printed by TOPP.",
+          "source_statement": "For every $\\varepsilon>0$ and all sufficiently large $n$, any point set supporting every stacked triangulation of order $n$ has at least $(1.293-\\varepsilon)n$ points."
+        },
+        "dependencies": "Finite graphs, finite sets, cardinalities and closed segments in the real plane. ",
+        "domains": "Natural orders, finite simple graphs with labeled vertices and finite sets in the real Euclidean plane. ",
+        "evidence": {
+          "audit_sha256": "dc2d7f54a0ae2779b657aebab00195d6449e151fb2b9a933638af72f8de7a80f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "31163f90f181810a6391c5178b20356edadb421f7bde82fc61a042fb430570b5"
+        },
+        "nonvacuity": "The tetrahedron and any sequence of subdivisions of triangular faces give examples at every order from four. A finite union of one drawing per graph supplies a supporting point set.",
+        "preparer": "site-publication-acc9edb7ec4cde4480807b3342a9844d8f9dcdf6",
+        "reviewer": "site-review-vDcs5NLYdWuSrQxZTYoUJGs6gWgWSfJcRqyMWUavrpU",
+        "source_sha256": "e16155690a65be0ad21f3e847a0f312c9d62f7359a94af19ebb9a9318cd4ec04",
+        "target_digest": "7a93501c2dbb922319a348058804baf02c0df479657ce01e1e73871fd679332a"
+      },
+      "source": {
+        "authors": [
+          "Manfred Scheucher",
+          "Hendrik Schrezenmaier",
+          "Raphael Steiner"
+        ],
+        "locator": "Problem 45, Partial results, stacked triangulations",
+        "path": "README.md",
+        "prior_credit": "Scheucher, Schrezenmaier and Steiner prove a slightly stronger constant by counting labeled stacked triangulations.",
+        "revision": "acc9edb7ec4cde4480807b3342a9844d8f9dcdf6",
+        "sha256": "e16155690a65be0ad21f3e847a0f312c9d62f7359a94af19ebb9a9318cd4ec04"
+      },
+      "state": "ready",
+      "target_digest": "7a93501c2dbb922319a348058804baf02c0df479657ce01e1e73871fd679332a"
     }
   }
 }
