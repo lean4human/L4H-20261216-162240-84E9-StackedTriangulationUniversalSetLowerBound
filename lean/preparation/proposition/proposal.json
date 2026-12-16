@@ -1,0 +1,83 @@
+{
+  "clauses": [
+    {
+      "excerpt": "stacked triangulations",
+      "id": "family",
+      "lean_fragment": "stacked45 G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1.293 - o(1)",
+      "id": "constant",
+      "lean_fragment": "1293 / 1000 - ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-acc9edb7ec4cde4480807b3342a9844d8f9dcdf6",
+  "reading": {
+    "en": {
+      "contribution": "This restricted family alone forces a linear excess over the vertex count.",
+      "credit": "Scheucher, Schrezenmaier and Steiner prove a slightly stronger constant by counting labeled stacked triangulations.",
+      "motivation": "A fixed point set can realize only a limited number of the graphs built by face insertion. Counting them forces extra points.",
+      "statement": "For every $\\varepsilon>0$ and all sufficiently large $n$, any point set supporting every stacked triangulation of order $n$ has at least $(1.293-\\varepsilon)n$ points.",
+      "title": "A lower bound from stacked triangulations"
+    },
+    "zh": {
+      "contribution": "仅这一类图就迫使点数比顶点数多出线性数量。",
+      "credit": "Scheucher、Schrezenmaier 和 Steiner 通过计数带标号的堆叠三角剖分，得到了稍大的常数。",
+      "motivation": "固定点集能画出的逐面插点图数量有限。比较两边的计数即可迫使点集增加。",
+      "statement": "对每个 $\\varepsilon>0$ 和所有充分大的 $n$，能画出全部 $n$ 阶堆叠三角剖分的点集至少有 $(1.293-\\varepsilon)n$ 个点。",
+      "title": "堆叠三角剖分给出的通用点集下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-162240-84E9-StackedTriangulationUniversalSetLowerBound",
+  "review_scope": {
+    "boundary_cases": "Choose the threshold at least four. The first insertion creates a tetrahedron. Starting with its four faces avoids distinguishing the two sides of the initial triangle.",
+    "correspondence": {
+      "conclusion": "For every $\\varepsilon>0$ and all sufficiently large $n$, any point set supporting every stacked triangulation of order $n$ has at least $(1.293-\\varepsilon)n$ points.",
+      "correspondence": "The positive error precedes the threshold, which precedes the order and the point set. All stacked triangulations must be supported on that same set.",
+      "definitions": "Use labels in Fin n. Adjacent pairs are unordered. Closed segments for distinct edges may meet only at images of common labels. The additional vertex test also covers isolated vertices. The face set replaces a chosen triple by three new triples. All old edges survive and each new edge joins the new label to a chosen corner. A permutation transports insertion order to the given labels.",
+      "hypotheses": "Start with a triangle and insert vertices in triangular faces, including the outer face, joining each new vertex to the three corners. Use distinct points of a fixed finite plane set for the vertices. Edges are segments meeting only at common endpoints and containing no extra vertices.",
+      "reviewer": "site-review-vDcs5NLYdWuSrQxZTYoUJGs6gWgWSfJcRqyMWUavrpU",
+      "scope": "The paper gives a constant alpha above 1.293, characterized by alpha to the alpha times the power of alpha minus one with exponent one minus alpha being two. The target uses the rounded lower bound printed by TOPP.",
+      "source_statement": "For every $\\varepsilon>0$ and all sufficiently large $n$, any point set supporting every stacked triangulation of order $n$ has at least $(1.293-\\varepsilon)n$ points."
+    },
+    "dependencies": "Finite graphs, finite sets, cardinalities and closed segments in the real plane. ",
+    "domains": "Natural orders, finite simple graphs with labeled vertices and finite sets in the real Euclidean plane. ",
+    "nonvacuity": "The tetrahedron and any sequence of subdivisions of triangular faces give examples at every order from four. A finite union of one drawing per graph supplies a supporting point set.",
+    "preparer": "site-publication-acc9edb7ec4cde4480807b3342a9844d8f9dcdf6",
+    "reviewer": "site-review-vDcs5NLYdWuSrQxZTYoUJGs6gWgWSfJcRqyMWUavrpU",
+    "source_sha256": "e16155690a65be0ad21f3e847a0f312c9d62f7359a94af19ebb9a9318cd4ec04",
+    "target_digest": "7a93501c2dbb922319a348058804baf02c0df479657ce01e1e73871fd679332a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manfred Scheucher",
+      "Hendrik Schrezenmaier",
+      "Raphael Steiner"
+    ],
+    "locator": "Problem 45, Partial results, stacked triangulations",
+    "path": "README.md",
+    "prior_credit": "Scheucher, Schrezenmaier and Steiner prove a slightly stronger constant by counting labeled stacked triangulations.",
+    "revision": "acc9edb7ec4cde4480807b3342a9844d8f9dcdf6",
+    "sha256": "e16155690a65be0ad21f3e847a0f312c9d62f7359a94af19ebb9a9318cd4ec04"
+  },
+  "source_digest": "e16155690a65be0ad21f3e847a0f312c9d62f7359a94af19ebb9a9318cd4ec04",
+  "sources": {
+    "README.md": {
+      "sha256": "e16155690a65be0ad21f3e847a0f312c9d62f7359a94af19ebb9a9318cd4ec04"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Analysis.Convex.Segment\nimport Mathlib.Combinatorics.SimpleGraph.Basic\n\nabbrev Pt45 := EuclideanSpace ℝ (Fin 2)\n\ndef Drawing45 {n : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Pt45) : Prop :=\n  Function.Injective p ∧\n    ∀ u v x y, G.Adj u v → G.Adj x y → s(u,v) ≠ s(x,y) →\n      segment ℝ (p u) (p v) ∩ segment ℝ (p x) (p y) ⊆\n        p '' (({u,v} : Set (Fin n)) ∩ {x,y})\n\ndef Strict45 {n : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Pt45) : Prop :=\n  Drawing45 G p ∧ ∀ u v, G.Adj u v → ∀ w, p w ∈ segment ℝ (p u) (p v) → w = u ∨ w = v\n\ndef planar45 {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ p, Strict45 G p\n\ndef stacked45 {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  4 ≤ n ∧ ∃ (F : ℕ → Set (Finset ℕ)) (σ : Equiv.Perm (Fin n)),\n    F 4 = {{0,1,2}, {0,1,3}, {0,2,3}, {1,2,3}} ∧\n    (∀ k, 4 ≤ k → k < n → ∃ a b c : ℕ,\n      a < b ∧ b < c ∧ c < k ∧ {a,b,c} ∈ F k ∧\n      F (k+1) = (F k \\ {{a,b,c}}) ∪ {{a,b,k}, {a,c,k}, {b,c,k}}) ∧\n    ∀ i j, G.Adj i j ↔ i ≠ j ∧\n      ∃ T ∈ F n, (σ i).val ∈ T ∧ (σ j).val ∈ T\n\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∀ P : Finset Pt45,\n      (∀ G : SimpleGraph (Fin n), stacked45 G →\n        ∃ p, Strict45 G p ∧ ∀ i, p i ∈ P) →\n      (1293 / 1000 - ε) * (n : ℝ) ≤ (P.card : ℝ)",
+    "state": "preparing",
+    "target_digest": "7a93501c2dbb922319a348058804baf02c0df479657ce01e1e73871fd679332a"
+  },
+  "target_id": "proposition"
+}
