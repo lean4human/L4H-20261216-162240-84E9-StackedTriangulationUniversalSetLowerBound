@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-162240-84E9-StackedTriangulationUniversalSetLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "7a93501c2dbb922319a348058804baf02c0df479657ce01e1e73871fd679332a",
+      "source": {
+        "revision": "acc9edb7ec4cde4480807b3342a9844d8f9dcdf6",
+        "path": "README.md",
+        "sha256": "e16155690a65be0ad21f3e847a0f312c9d62f7359a94af19ebb9a9318cd4ec04",
+        "authors": [
+          "Manfred Scheucher",
+          "Hendrik Schrezenmaier",
+          "Raphael Steiner"
+        ],
+        "locator": "Problem 45, Partial results, stacked triangulations",
+        "prior_credit": "Scheucher, Schrezenmaier and Steiner prove a slightly stronger constant by counting labeled stacked triangulations."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every $\\varepsilon>0$ and all sufficiently large $n$, any point set supporting every stacked triangulation of order $n$ has at least $(1.293-\\varepsilon)n$ points.",
+          "title": "A lower bound from stacked triangulations",
+          "value": "This restricted family alone forces a linear excess over the vertex count."
+        },
+        "zh": {
+          "statement": "对每个 $\\varepsilon>0$ 和所有充分大的 $n$，能画出全部 $n$ 阶堆叠三角剖分的点集至少有 $(1.293-\\varepsilon)n$ 个点。",
+          "title": "堆叠三角剖分给出的通用点集下界",
+          "value": "仅这一类图就迫使点数比顶点数多出线性数量。"
+        }
+      }
+    }
+  }
 }
